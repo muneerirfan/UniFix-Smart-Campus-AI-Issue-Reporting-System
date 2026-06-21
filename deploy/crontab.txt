@@ -1,0 +1,10 @@
+# ══════════════════════════════════════════════════════════
+# UNIFIX – Cron Jobs
+# Add to crontab: sudo crontab -e
+# ══════════════════════════════════════════════════════════
+
+# Check SLA breaches every hour and alert super admin
+0 * * * * curl -s -X POST http://127.0.0.1:5000/admin/check-sla >> /var/log/unifix/sla-cron.log 2>&1
+
+# Optional: Daily DB backup at 2am (MongoDB)
+# 0 2 * * * mongodump --uri="mongodb://localhost:27017" --db=unifix_db --out=/var/backups/unifix/mongo_$(date +\%F)
